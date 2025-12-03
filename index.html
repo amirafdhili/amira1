@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP JavaScript - Manipulation du DOM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        h1, h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .exercice {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #3498db;
+        }
+        
+        .dom-section {
+            background: #e8f4fc;
+        }
+        
+        #maDiv {
+            background: #ecf0f1;
+            padding: 2rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            min-height: 100px;
+            border: 2px dashed #bdc3c7;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        button.secondary {
+            background: #95a5a6;
+        }
+        
+        button.secondary:hover {
+            background: #7f8c8d;
+        }
+        
+        button.success {
+            background: #27ae60;
+        }
+        
+        button.success:hover {
+            background: #219653;
+        }
+        
+        button.danger {
+            background: #e74c3c;
+        }
+        
+        button.danger:hover {
+            background: #c0392b;
+        }
+        
+        .output {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        
+        .elements-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 1rem 0;
+        }
+        
+        .element {
+            background: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        .color-box {
+            width: 100px;
+            height: 100px;
+            margin: 1rem 0;
+            border: 2px solid #333;
+            border-radius: 8px;
+        }
+        
+        code {
+            background: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 TP JavaScript - Manipulation du DOM</h1>
+            <p>Exercices sur la syntaxe JavaScript de base et manipulation du DOM</p>
+        </header>
+        
+        <!-- Section 1: Syntaxe JavaScript de base -->
+        <section class="section">
+            <h2>📝 1. Syntaxe JavaScript de base</h2>
+            
+            <!-- Exercice 1: Variables et types de données -->
+            <div class="exercice">
+                <h3>Exercice 1 - Variables et types de données</h3>
+                <p>Déclaration de variables et affichage dans la console.</p>
+                <div id="ex1-output" class="output">// Les résultats s'affichent dans la console (F12)</div>
+                <button onclick="exercice1()">Exécuter l'exercice 1</button>
+                <button onclick="clearConsole()" class="secondary">Effacer la console</button>
+            </div>
+            
+            <!-- Exercice 2: Opérateurs -->
+            <div class="exercice">
+                <h3>Exercice 2 - Opérateurs</h3>
+                <p>Opérations arithmétiques et comparaisons.</p>
+                <div id="ex2-output" class="output">// Résultats des opérations</div>
+                <button onclick="exercice2()">Exécuter l'exercice 2</button>
+            </div>
+            
+            <!-- Exercice 3: Structures de contrôle -->
+            <div class="exercice">
+                <h3>Exercice 3 - Structures de contrôle</h3>
+                <p>Conditions if/else et boucles.</p>
+                <div id="ex3-output" class="output">// Résultats des conditions et boucles</div>
+                <button onclick="exercice3()">Exécuter l'exercice 3</button>
+            </div>
+            
+            <!-- Exercice 4: Fonctions -->
+            <div class="exercice">
+                <h3>Exercice 4 - Fonctions</h3>
+                <p>Création et utilisation de fonctions.</p>
+                <div id="ex4-output" class="output">// Résultats des fonctions</div>
+                <button onclick="exercice4()">Exécuter l'exercice 4</button>
+                <div style="margin-top: 1rem;">
+                    <input type="number" id="num1" placeholder="Nombre 1" value="5">
+                    <input type="number" id="num2" placeholder="Nombre 2" value="3">
+                    <button onclick="testAddition()">Tester addition()</button>
+                    <button onclick="testMultiply()">Tester multiply()</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 2: Manipulation du DOM -->
+        <section class="section dom-section">
+            <h2>🎨 2. Manipulation du DOM</h2>
+            
+            <!-- Exercice 1: Manipuler le contenu du DOM -->
+            <div class="exercice">
+                <h3>Exercice 1 - Manipuler le contenu du DOM</h3>
+                <p>Modification du contenu d'un élément.</p>
+                <div id="maDiv">Contenu initial de la div</div>
+                <button id="monBouton">Cliquez-moi pour changer le texte</button>
+                <button onclick="resetDiv()" class="secondary">Réinitialiser la div</button>
+            </div>
+            
+            <!-- Exercice 2: Ajouter des éléments au DOM -->
+            <div class="exercice">
+                <h3>Exercice 2 - Ajouter des éléments au DOM</h3>
+                <p>Création et ajout d'éléments dynamiques.</p>
+                <div id="ex2-container" style="min-height: 100px; background: #ecf0f1; padding: 1rem; border-radius: 8px;">
+                    <p>Conteneur pour les nouveaux éléments</p>
+                </div>
+                <button onclick="ajouterParagraphe()">Ajouter un paragraphe</button>
+                <button onclick="ajouterBouton()">Ajouter un bouton</button>
+                <button onclick="ajouterListe()">Ajouter une liste</button>
+                <button onclick="viderContainer()" class="danger">Vider le conteneur</button>
+            </div>
+            
+            <!-- Exercice 3: Modifier le style d'un élément -->
+            <div class="exercice">
+                <h3>Exercice 3 - Modifier le style d'un élément</h3>
+                <p>Modification des styles CSS via JavaScript.</p>
+                <div id="colorBox" class="color-box" style="background: #3498db;">
+                    Cette div change de style
+                </div>
+                <div class="elements-container">
+                    <button onclick="changerCouleur('red')" style="background: #e74c3c;">Rouge</button>
+                    <button onclick="changerCouleur('blue')" style="background: #3498db;">Bleu</button>
+                    <button onclick="changerCouleur('green')" style="background: #27ae60;">Vert</button>
+                    <button onclick="changerCouleur('yellow')" style="background: #f1c40f; color: black;">Jaune</button>
+                    <button onclick="changerCouleur('purple')" style="background: #9b59b6;">Violet</button>
+                </div>
+                <div class="elements-container">
+                    <button onclick="changerTaille('20px')">Petit</button>
+                    <button onclick="changerTaille('30px')">Moyen</button>
+                    <button onclick="changerTaille('40px')">Grand</button>
+                    <button onclick="changerTaille('50px')">Très grand</button>
+                </div>
+                <div class="elements-container">
+                    <button onclick="changerBordure('none')">Sans bordure</button>
+                    <button onclick="changerBordure('5px solid #333')">Bordure épaisse</button>
+                    <button onclick="changerBordure('5px dashed #e74c3c')">Bordure pointillée</button>
+                </div>
+                <button onclick="resetStyles()" class="secondary">Réinitialiser les styles</button>
+            </div>
+            
+            <!-- Section supplémentaire: Gestion des événements -->
+            <div class="exercice">
+                <h3>Gestion des événements</h3>
+                <p>Démonstration des événements sur différents éléments.</p>
+                <div id="eventDiv" style="padding: 2rem; background: #fff3cd; border-radius: 8px; margin: 1rem 0; border: 2px solid #ffc107;">
+                    Zone d'événements - Passez la souris, cliquez, etc.
+                </div>
+                <div id="eventOutput" class="output" style="background: #fff3cd; color: #856404;">
+                    Événements déclenchés apparaîtront ici...
+                </div>
+                <button onclick="demoEvenements()">Démarrer la démo événements</button>
+                <button onclick="arreterEvenements()" class="secondary">Arrêter la démo</button>
+            </div>
+        </section>
+        
+        <footer style="text-align: center; margin-top: 3rem; padding: 2rem; background: #2c3e50; color: white; border-radius: 10px;">
+            <p>TP JavaScript - Manipulation du DOM</p>
+            <p>Ouvrez la console (F12) pour voir les résultats des exercices</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
